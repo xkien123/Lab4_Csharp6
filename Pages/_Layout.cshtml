@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Lab4</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style type="text/css">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --text-primary: #1d1d1f;
+            --text-secondary: #86868b;
+            --accent-blue: #0071e3;
+            --accent-blue-hover: #0077ed;
+            --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        html, body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+            min-height: 100vh !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        body {
+            background: #f5f5f7 !important;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(0, 0, 0, 0.02) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 0, 0, 0.02) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(0, 0, 0, 0.02) 0%, transparent 50%) !important;
+            background-attachment: fixed !important;
+            position: relative !important;
+            overflow-x: hidden !important;
+        }
+
+        /* Liquid Glass Background Effects */
+        body::after {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.15) 0%, transparent 25%),
+                radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 25%);
+            animation: liquidFloat 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @@keyframes liquidFloat {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0.6;
+            }
+            33% {
+                transform: translate(30px, -30px) rotate(120deg);
+                opacity: 0.8;
+            }
+            66% {
+                transform: translate(-20px, 20px) rotate(240deg);
+                opacity: 0.7;
+            }
+        }
+
+        /* Liquid Glass Navigation */
+        .navbar,
+        .navbar.navbar-expand-lg,
+        nav.navbar,
+        .navbar.bg-primary {
+            background: rgba(255, 255, 255, 0.7) !important;
+            backdrop-filter: blur(40px) saturate(200%) !important;
+            -webkit-backdrop-filter: blur(40px) saturate(200%) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3) !important;
+            box-shadow: 
+                0 4px 20px rgba(0, 0, 0, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+            padding: 1rem 0 !important;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 1000 !important;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1) !important;
+            overflow: hidden !important;
+        }
+
+        .navbar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: navFlow 6s ease-in-out infinite;
+        }
+
+        @@keyframes navFlow {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        .navbar:hover {
+            background: rgba(255, 255, 255, 0.85) !important;
+            backdrop-filter: blur(50px) saturate(220%) !important;
+            -webkit-backdrop-filter: blur(50px) saturate(220%) !important;
+            box-shadow: 
+                0 8px 30px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+            transform: translateY(0) !important;
+        }
+
+        .navbar-brand {
+            font-weight: 600 !important;
+            font-size: 1.25rem !important;
+            color: #1d1d1f !important;
+            letter-spacing: -0.5px !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .navbar-brand:hover {
+            color: #0071e3 !important;
+            transform: scale(1.05) !important;
+        }
+
+        .navbar-nav .nav-link {
+            color: #1d1d1f !important;
+            font-weight: 500 !important;
+            padding: 0.5rem 1rem !important;
+            border-radius: 12px !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            margin: 0 0.25rem !important;
+            position: relative !important;
+        }
+
+        .navbar-nav .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #0071e3;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(-50%);
+        }
+
+        .navbar-nav .nav-link:hover {
+            background: rgba(0, 113, 227, 0.08) !important;
+            color: #0071e3 !important;
+            transform: translateY(-2px) !important;
+        }
+
+        .navbar-nav .nav-link:hover::before {
+            width: 80%;
+        }
+
+        /* Liquid Glass Card - Advanced Glassmorphism */
+        .glass-card,
+        .card.glass-card,
+        div.glass-card {
+            background: rgba(255, 255, 255, 0.6) !important;
+            backdrop-filter: blur(50px) saturate(200%) !important;
+            -webkit-backdrop-filter: blur(50px) saturate(200%) !important;
+            border-radius: 24px !important;
+            border: 1px solid rgba(255, 255, 255, 0.3) !important;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.08),
+                0 2px 8px rgba(0, 0, 0, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.5) !important;
+            padding: 2rem !important;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1) !important;
+            position: relative !important;
+            overflow: hidden !important;
+            animation: liquidGlow 3s ease-in-out infinite !important;
+        }
+
+        @@keyframes liquidGlow {
+            0%, 100% {
+                box-shadow: 
+                    0 8px 32px rgba(0, 0, 0, 0.08),
+                    0 2px 8px rgba(0, 0, 0, 0.04),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                    inset 0 -1px 0 rgba(255, 255, 255, 0.5),
+                    0 0 0 rgba(0, 113, 227, 0);
+            }
+            50% {
+                box-shadow: 
+                    0 8px 32px rgba(0, 0, 0, 0.08),
+                    0 2px 8px rgba(0, 0, 0, 0.04),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                    inset 0 -1px 0 rgba(255, 255, 255, 0.5),
+                    0 0 30px rgba(0, 113, 227, 0.1);
+            }
+        }
+
+        /* Liquid Flow Effect */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 100%);
+            animation: liquidFlow 8s ease-in-out infinite;
+            transform: rotate(0deg);
+        }
+
+        @@keyframes liquidFlow {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg) scale(1);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translate(-40%, -40%) rotate(90deg) scale(1.1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(-60%, -60%) rotate(180deg) scale(0.9);
+                opacity: 0.4;
+            }
+            75% {
+                transform: translate(-45%, -45%) rotate(270deg) scale(1.05);
+                opacity: 0.5;
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg) scale(1);
+                opacity: 0.3;
+            }
+        }
+
+        /* Liquid Reflection */
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.6) 50%,
+                transparent 100%
+            );
+            animation: liquidReflection 3s ease-in-out infinite;
+        }
+
+        @@keyframes liquidReflection {
+            0% {
+                left: -100%;
+                opacity: 0;
+            }
+            50% {
+                left: 100%;
+                opacity: 1;
+            }
+            100% {
+                left: 100%;
+                opacity: 0;
+            }
+        }
+
+        .glass-card:hover {
+            transform: translateY(-12px) scale(1.03) rotateX(2deg) !important;
+            backdrop-filter: blur(60px) saturate(220%) !important;
+            -webkit-backdrop-filter: blur(60px) saturate(220%) !important;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.12),
+                0 10px 20px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 1),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.6),
+                0 0 40px rgba(0, 113, 227, 0.15) !important;
+            border-color: rgba(255, 255, 255, 0.5) !important;
+            background: rgba(255, 255, 255, 0.75) !important;
+        }
+
+        .glass-card:hover::before {
+            animation: liquidFlow 4s ease-in-out infinite !important;
+        }
+
+        .glass-card:hover::after {
+            animation: liquidReflection 1.5s ease-in-out infinite !important;
+        }
+
+        .glass-card-header {
+            background: rgba(255, 255, 255, 0.5) !important;
+            backdrop-filter: blur(20px) !important;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+            border-radius: 15px 15px 0 0 !important;
+            padding: 1.25rem !important;
+            margin: -2rem -2rem 1.5rem -2rem !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .glass-card:hover .glass-card-header {
+            background: rgba(255, 255, 255, 0.7) !important;
+        }
+
+        /* Liquid Glass Buttons */
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.6) !important;
+            backdrop-filter: blur(30px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.4) !important;
+            color: #1d1d1f !important;
+            font-weight: 600 !important;
+            padding: 0.75rem 2rem !important;
+            border-radius: 16px !important;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1) !important;
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+            position: relative !important;
+            overflow: hidden !important;
+            opacity: 1 !important;
+        }
+
+        /* Liquid Ripple Effect */
+        .btn-glass::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 113, 227, 0.3) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: width 0.8s cubic-bezier(0.23, 1, 0.32, 1), 
+                        height 0.8s cubic-bezier(0.23, 1, 0.32, 1),
+                        opacity 0.8s;
+            opacity: 0;
+        }
+
+        .btn-glass::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+            transform: translate(-50%, -50%) rotate(0deg);
+            animation: buttonShine 3s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @@keyframes buttonShine {
+            0%, 100% {
+                transform: translate(-50%, -50%) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                transform: translate(-50%, -50%) rotate(180deg);
+                opacity: 0.6;
+            }
+        }
+
+        .btn-glass:hover::before {
+            width: 400px;
+            height: 400px;
+            opacity: 1;
+        }
+
+        .btn-glass:hover::after {
+            animation: buttonShine 1.5s ease-in-out infinite;
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 1) !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            transform: translateY(-3px) scale(1.05) !important;
+            box-shadow: 
+                0 10px 25px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 1),
+                0 0 20px rgba(0, 113, 227, 0.2) !important;
+            color: #0071e3 !important;
+            border-color: rgba(255, 255, 255, 1) !important;
+            opacity: 1 !important;
+        }
+
+        .btn-glass:active {
+            transform: translateY(-1px) scale(0.98) !important;
+            transition: all 0.1s !important;
+            opacity: 0.9 !important;
+        }
+
+        .btn-primary-glass,
+        .btn.btn-primary-glass,
+        .btn-sm.btn-primary-glass {
+            background: rgba(0, 113, 227, 0.15) !important;
+            backdrop-filter: blur(20px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+            border: 1px solid rgba(0, 113, 227, 0.3) !important;
+            color: #0071e3 !important;
+            box-shadow: 
+                0 4px 12px rgba(0, 113, 227, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+            opacity: 1 !important;
+        }
+
+        .btn-primary-glass::before {
+            background: rgba(0, 113, 227, 0.2);
+        }
+
+        .btn-primary-glass:hover,
+        .btn-sm.btn-primary-glass:hover {
+            background: rgba(0, 113, 227, 0.6) !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            border-color: rgba(0, 113, 227, 0.8) !important;
+            color: #005bb5 !important;
+            transform: translateY(-2px) scale(1.03) !important;
+            box-shadow: 
+                0 8px 20px rgba(0, 113, 227, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 1),
+                0 0 15px rgba(0, 113, 227, 0.25) !important;
+            opacity: 1 !important;
+        }
+
+        .btn-success-glass,
+        .btn.btn-success-glass {
+            background: rgba(52, 211, 153, 0.15) !important;
+            backdrop-filter: blur(30px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+            border: 1px solid rgba(52, 211, 153, 0.3) !important;
+            color: #10b981 !important;
+            box-shadow: 
+                0 4px 12px rgba(52, 211, 153, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+            opacity: 1 !important;
+        }
+
+        .btn-success-glass::before {
+            background: rgba(52, 211, 153, 0.2);
+        }
+
+        .btn-success-glass:hover {
+            background: rgba(52, 211, 153, 0.6) !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            border-color: rgba(52, 211, 153, 0.8) !important;
+            color: #059669 !important;
+            transform: translateY(-3px) scale(1.05) !important;
+            box-shadow: 
+                0 10px 25px rgba(52, 211, 153, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 1),
+                0 0 20px rgba(52, 211, 153, 0.25) !important;
+            opacity: 1 !important;
+        }
+
+        .btn-danger-glass,
+        .btn.btn-danger-glass,
+        .btn-sm.btn-danger-glass {
+            background: rgba(239, 68, 68, 0.15) !important;
+            backdrop-filter: blur(20px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+            border: 1px solid rgba(239, 68, 68, 0.3) !important;
+            color: #dc2626 !important;
+            box-shadow: 
+                0 4px 12px rgba(239, 68, 68, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+            opacity: 1 !important;
+        }
+
+        .btn-danger-glass::before {
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-danger-glass:hover,
+        .btn-sm.btn-danger-glass:hover {
+            background: rgba(239, 68, 68, 0.6) !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            border-color: rgba(239, 68, 68, 0.8) !important;
+            color: #b91c1c !important;
+            transform: translateY(-2px) scale(1.03) !important;
+            box-shadow: 
+                0 8px 20px rgba(239, 68, 68, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 1),
+                0 0 15px rgba(239, 68, 68, 0.25) !important;
+            opacity: 1 !important;
+        }
+
+        /* Liquid Glass Form Inputs */
+        .form-control, .form-select {
+            background: rgba(255, 255, 255, 0.6) !important;
+            backdrop-filter: blur(30px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.4) !important;
+            border-radius: 12px !important;
+            color: #1d1d1f !important;
+            padding: 0.75rem 1rem !important;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1) !important;
+            box-shadow: 
+                0 2px 8px rgba(0, 0, 0, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+            position: relative !important;
+        }
+
+        .form-control::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .form-control:hover, .form-select:hover {
+            background: rgba(255, 255, 255, 0.75) !important;
+            border-color: rgba(255, 255, 255, 0.6) !important;
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+            transform: translateY(-1px) !important;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: rgba(255, 255, 255, 0.85) !important;
+            backdrop-filter: blur(40px) saturate(200%) !important;
+            -webkit-backdrop-filter: blur(40px) saturate(200%) !important;
+            border-color: rgba(255, 255, 255, 0.8) !important;
+            box-shadow: 
+                0 0 0 4px rgba(0, 113, 227, 0.15),
+                0 8px 20px rgba(0, 0, 0, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 1),
+                0 0 25px rgba(0, 113, 227, 0.2) !important;
+            color: #1d1d1f !important;
+            transform: translateY(-2px) scale(1.01) !important;
+        }
+
+        .form-control:focus::before {
+            left: 100%;
+        }
+
+        .form-control::placeholder {
+            color: #86868b !important;
+        }
+
+        .form-label {
+            color: #1d1d1f !important;
+            font-weight: 600 !important;
+            margin-bottom: 0.5rem !important;
+            transition: color 0.3s ease !important;
+        }
+
+        /* Liquid Glass Table */
+        .table-glass {
+            background: rgba(255, 255, 255, 0.5) !important;
+            backdrop-filter: blur(40px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(40px) saturate(180%) !important;
+            border-radius: 20px !important;
+            overflow: hidden !important;
+            border: 1px solid rgba(255, 255, 255, 0.3) !important;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+        }
+
+        .table-glass thead {
+            background: rgba(255, 255, 255, 0.6) !important;
+            backdrop-filter: blur(30px) saturate(200%) !important;
+            color: #1d1d1f !important;
+            position: relative !important;
+        }
+
+        .table-glass thead::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: tableHeaderFlow 4s ease-in-out infinite;
+        }
+
+        @@keyframes tableHeaderFlow {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        .table-glass tbody tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1) !important;
+            background: rgba(255, 255, 255, 0.3) !important;
+            position: relative !important;
+        }
+
+        .table-glass tbody tr::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0, 113, 227, 0.1), transparent);
+            transition: width 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .table-glass tbody tr:hover {
+            background: rgba(255, 255, 255, 0.8) !important;
+            backdrop-filter: blur(30px) saturate(200%) !important;
+            transform: scale(1.02) translateX(6px) !important;
+            box-shadow: 
+                0 8px 20px rgba(0, 0, 0, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+            border-left: 4px solid #0071e3 !important;
+        }
+
+        .table-glass tbody tr:hover::before {
+            width: 100%;
+        }
+
+        .table-glass td, .table-glass th {
+            color: #1d1d1f !important;
+            padding: 1rem !important;
+            border: none !important;
+        }
+
+        .table-glass thead th {
+            font-weight: 600 !important;
+            text-transform: uppercase !important;
+            font-size: 0.75rem !important;
+            letter-spacing: 0.5px !important;
+        }
+
+        /* Liquid Glass Modal */
+        .modal-content {
+            background: rgba(255, 255, 255, 0.7) !important;
+            backdrop-filter: blur(60px) saturate(200%) !important;
+            -webkit-backdrop-filter: blur(60px) saturate(200%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.4) !important;
+            border-radius: 24px !important;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 1),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.5) !important;
+            position: relative !important;
+            overflow: hidden !important;
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+            animation: modalGlow 4s ease-in-out infinite;
+        }
+
+        @@keyframes modalGlow {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 0.5;
+            }
+        }
+
+        .modal-header {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+            color: #1d1d1f !important;
+            background: rgba(255, 255, 255, 0.5) !important;
+            border-radius: 20px 20px 0 0 !important;
+        }
+
+        .modal-header .btn-close {
+            filter: none !important;
+            opacity: 0.6 !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .modal-header .btn-close:hover {
+            opacity: 1 !important;
+            transform: rotate(90deg) scale(1.1) !important;
+        }
+
+        .modal-body {
+            color: #1d1d1f !important;
+        }
+
+        .modal-footer {
+            border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+            background: rgba(255, 255, 255, 0.5) !important;
+            border-radius: 0 0 20px 20px !important;
+        }
+
+        .modal-backdrop {
+            background: rgba(0, 0, 0, 0.3) !important;
+            backdrop-filter: blur(5px) !important;
+        }
+
+        /* Alerts - Apple Style */
+        .alert {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(20px) !important;
+            border: 1px solid rgba(0, 0, 0, 0.08) !important;
+            border-radius: 12px !important;
+            color: #1d1d1f !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .alert:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12) !important;
+        }
+
+        .alert-danger {
+            background: rgba(254, 242, 242, 0.95) !important;
+            border-color: rgba(239, 68, 68, 0.3) !important;
+            color: #991b1b !important;
+        }
+
+        .alert-success {
+            background: rgba(236, 253, 245, 0.95) !important;
+            border-color: rgba(52, 211, 153, 0.3) !important;
+            color: #065f46 !important;
+        }
+
+
+        /* Container */
+        .container,
+        .container-fluid {
+            background: transparent !important;
+            position: relative !important;
+            z-index: 1 !important;
+        }
+
+        /* Text Colors - Apple Style */
+        h1, h2, h3, h4, h5, h6,
+        .h1, .h2, .h3, .h4, .h5, .h6,
+        .display-4 {
+            color: #1d1d1f !important;
+            font-weight: 700 !important;
+            letter-spacing: -0.5px !important;
+        }
+
+        p, span, small, .lead {
+            color: #1d1d1f !important;
+        }
+
+        code {
+            background: rgba(0, 0, 0, 0.05) !important;
+            color: #0071e3 !important;
+            padding: 0.2rem 0.4rem !important;
+            border-radius: 4px !important;
+            font-weight: 500 !important;
+        }
+
+        /* Override Bootstrap card styles */
+        .card,
+        .card-body,
+        div.card {
+            background: rgba(255, 255, 255, 0.7) !important;
+            backdrop-filter: blur(40px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(40px) saturate(180%) !important;
+            border: 1px solid rgba(0, 0, 0, 0.06) !important;
+            border-radius: 18px !important;
+            box-shadow: 
+                0 4px 6px rgba(0, 0, 0, 0.03),
+                0 1px 3px rgba(0, 0, 0, 0.05) !important;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+
+        .card:hover {
+            transform: translateY(-4px) !important;
+            box-shadow: 
+                0 12px 24px rgba(0, 0, 0, 0.08),
+                0 4px 8px rgba(0, 0, 0, 0.04) !important;
+        }
+
+        /* Remove white backgrounds */
+        .bg-light,
+        .bg-white,
+        .bg-primary {
+            background: transparent !important;
+        }
+
+        /* Animations */
+        @@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out !important;
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .glass-card {
+                padding: 1.5rem !important;
+            }
+
+            .navbar-brand {
+                font-size: 1rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/Login">
+                    <i class="bi bi-box-seam"></i> Lab4 - Product Management
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="border: 1px solid rgba(0,0,0,0.1);">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        @if (ViewContext.HttpContext.Request.Cookies.ContainsKey("authToken"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Products"><i class="bi bi-box-seam"></i> Products</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="javascript:void(0)" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Login"><i class="bi bi-box-arrow-in-right"></i> Login</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Register"><i class="bi bi-person-plus"></i> Register</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container mt-4">
+        <main role="main" class="fade-in-up">
+            @RenderBody()
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function logout() {
+            document.cookie = "authToken=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            window.location.href = "/Login";
+        }
+        function getAuthToken() {
+            const cookies = document.cookie.split(';');
+            for (let cookie of cookies) {
+                const [name, value] = cookie.trim().split('=');
+                if (name === 'authToken') {
+                    return value;
+                }
+            }
+            return null;
+        }
+        function setAuthToken(token) {
+            document.cookie = `authToken=${token}; path=/; max-age=3600`;
+        }
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,79 @@
+@page
+@model Lab4.Pages.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="glass-card">
+            <div class="glass-card-header">
+                <h4 class="mb-0"><i class="bi bi-box-arrow-in-right"></i> Login</h4>
+            </div>
+            <div class="card-body mt-3">
+                <div id="errorMessage" class="alert alert-danger d-none" role="alert"></div>
+                <div id="successMessage" class="alert alert-success d-none" role="alert"></div>
+                
+                <form id="loginForm">
+                    <div class="mb-4">
+                        <label for="userName" class="form-label">Username</label>
+                        <input type="text" class="form-control" id="userName" placeholder="Enter your username" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary-glass w-100 btn-lg">
+                        <i class="bi bi-box-arrow-in-right"></i> Login
+                    </button>
+                </form>
+                <div class="mt-4 text-center">
+                    <p class="mb-0">Don't have an account? <a href="/Register" class="text-white fw-bold">Register here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const errorDiv = document.getElementById('errorMessage');
+            const successDiv = document.getElementById('successMessage');
+            errorDiv.classList.add('d-none');
+            successDiv.classList.add('d-none');
+            
+            const userName = document.getElementById('userName').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                const response = await fetch('/api/Auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ userName, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    setAuthToken(data.token);
+                    successDiv.textContent = 'Login successful! Redirecting...';
+                    successDiv.classList.remove('d-none');
+                    setTimeout(() => {
+                        window.location.href = '/Products';
+                    }, 1000);
+                } else {
+                    errorDiv.textContent = data.message || 'Login failed';
+                    errorDiv.classList.remove('d-none');
+                }
+            } catch (error) {
+                errorDiv.textContent = 'An error occurred: ' + error.message;
+                errorDiv.classList.remove('d-none');
+            }
+        });
+    </script>
+}
